@@ -1,55 +1,76 @@
-# Lost & Found Detective — Frontend-only prototype
+# FindIt AI — Lost & Found Detective
 
-A complete React + Vite + TypeScript frontend prototype. No authentication, backend, database, API keys or server required.
+FindIt AI is a frontend demo for reconnecting people with belongings on a campus. It turns lost and found reports into a searchable dashboard, compares potential matches, and guides an ownership-verification and recovery workflow.
 
-## Run locally
+## Problem
 
-1. Install Node.js 18+.
-2. Extract this project.
-3. Open a terminal in the project folder.
-4. Run:
+Lost-and-found reports are often scattered across messages and notice boards. Item owners and finders struggle to compare descriptions, locations, and timing consistently.
+
+## Solution
+
+FindIt AI provides a single workspace where users can submit reports, review likely matches, inspect supporting evidence, verify ownership details, and mark items recovered.
+
+## Key features
+
+- Lost and found report forms with image previews
+- Search and filters for item directories
+- Weighted heuristic matching with per-category evidence scores
+- Clear match explanations
+- Simulated multi-agent analysis workflow
+- Ownership verification questionnaire
+- Local demo data and recovery status management
+
+## Technology stack
+
+- React 18
+- Vite 5
+- TypeScript
+- React Router
+- Framer Motion
+- Lucide icons
+- Tailwind CSS configuration and custom CSS
+
+## Installation
+
+Requires Node.js 18 or newer.
 
 ```bash
 npm install
 npm run dev
 ```
 
-5. Open the local URL printed by Vite (usually http://localhost:5173).
+Open the local URL printed by Vite, normally `http://localhost:5173`.
 
-## Build for deployment
+For a production build:
 
 ```bash
 npm run build
 npm run preview
 ```
 
-The production build is generated in `dist/`. Deploy that folder to Vercel, Netlify, GitHub Pages or Cloudflare Pages as a static site. For Vercel/Netlify, the build command is `npm run build` and output directory is `dist`.
+## Demo workflow
 
-## Included
+1. Open **Lost items** or **Found items**.
+2. Create a report or select an existing sample item.
+3. Choose **Find matches** to start the simulated agent workflow.
+4. Open **Match center** to compare evidence and confidence.
+5. Use **Ownership verification** to record demo answers.
+6. Confirm recovery to update both reports.
 
-- Dashboard with demo analytics and activity feed
-- Lost and found item directories, search and filters
-- Lost/found report forms with local image previews
-- LocalStorage persistence
-- Heuristic matching engine with weighted scores
-- Animated multi-agent workflow simulation
-- Match center with evidence breakdown
-- Ownership verification questionnaire
-- Recovery status management
-- Reset demo data action
+Use **Reset demo data** to restore the original seed records.
 
-## Important prototype limitations
+## Architecture overview
 
-- AI agents are simulated in the browser; no real LLM or computer vision model is called.
-- The image score is a demo heuristic based on category, not actual visual embeddings.
-- Data is saved in the current browser's LocalStorage and does not sync between users/devices.
-- Uploaded images are previewed locally. They are not uploaded to cloud storage.
-- Verification answers are not proof of ownership. A real deployment needs human review and secure backend workflows.
-- Demo seed records are illustrative. Replace them with your own test data before presenting.
+- `src/App.tsx`: application routes and UI
+- `src/data/mockData.ts`: demo items
+- `src/services/storage.ts`: browser-local persistence
+- `src/services/matchingEngine.ts`: deterministic heuristic matching
+- `src/services/agentSimulator.ts`: simulated workflow steps and questions
+- `src/types.ts`: shared TypeScript types
+- `src/styles.css`: application styling
 
-## Customization
+## Demo limitations
 
-- `src/data/mockData.ts`: demo records
-- `src/services/matchingEngine.ts`: matching weights and heuristic scoring
-- `src/services/agentSimulator.ts`: agent steps and verification prompts
-- `src/styles.css`: complete UI styling
+The agent activity, match scores, and image score are browser-side simulations. This project does not call an LLM or computer-vision service and does not perform real visual recognition.
+
+Reports and answers are stored in LocalStorage in the current browser. Images are previewed locally and are not uploaded. Verification answers are demo content, not proof of ownership. A production deployment would require authentication, authorization, secure storage, moderation, and human-reviewed handover procedures.
